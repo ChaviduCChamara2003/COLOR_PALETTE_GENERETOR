@@ -14,7 +14,8 @@
 <body>
     <div class="container">
         <h1>Colour Palette Generator</h1>
-        <button id="generate-btn"><i class="fas fa-sync-alt"></i> Generate Palette</button>
+        <button id="generate-btn" type="button"><i class="fas fa-sync-alt" aria-hidden="true"></i> Generate Palette</button>
+        <p class="interaction-hint">Click a color to copy it. Lock favorites to keep them when you generate a new palette, or press Space.</p>
 
         <div class="palette-container">
             <div class="color-box">
@@ -23,7 +24,8 @@
                 </div>
                 <div class="color-info">
                     <span class="hex-value">#e1f5fe</span>
-                    <i class="far fa-copy copy-btn" title="Copy to Clipboard"></i>
+                    <button class="copy-btn" type="button" title="Copy color" aria-label="Copy color"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    <button class="lock-btn" type="button" title="Lock color" aria-label="Lock color" aria-pressed="false"><i class="fas fa-lock-open" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="color-box">
@@ -32,7 +34,8 @@
                 </div>
                 <div class="color-info">
                     <span class="hex-value">#b5e2fc</span>
-                    <i class="far fa-copy copy-btn" title="Copy to Clipboard"></i>
+                    <button class="copy-btn" type="button" title="Copy color" aria-label="Copy color"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    <button class="lock-btn" type="button" title="Lock color" aria-label="Lock color" aria-pressed="false"><i class="fas fa-lock-open" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="color-box">
@@ -41,7 +44,8 @@
                 </div>
                 <div class="color-info">
                     <span class="hex-value">#81d4fa</span>
-                    <i class="far fa-copy copy-btn" title="Copy to Clipboard"></i>
+                    <button class="copy-btn" type="button" title="Copy color" aria-label="Copy color"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    <button class="lock-btn" type="button" title="Lock color" aria-label="Lock color" aria-pressed="false"><i class="fas fa-lock-open" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="color-box">
@@ -50,7 +54,8 @@
                 </div>
                 <div class="color-info">
                     <span class="hex-value">#4fc3f7</span>
-                    <i class="far fa-copy copy-btn" title="Copy to Clipboard"></i>
+                    <button class="copy-btn" type="button" title="Copy color" aria-label="Copy color"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    <button class="lock-btn" type="button" title="Lock color" aria-label="Lock color" aria-pressed="false"><i class="fas fa-lock-open" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="color-box">
@@ -59,10 +64,12 @@
                 </div>
                 <div class="color-info">
                     <span class="hex-value">#29b6f6</span>
-                    <i class="far fa-copy copy-btn" title="Copy to Clipboard"></i>
+                    <button class="copy-btn" type="button" title="Copy color" aria-label="Copy color"><i class="far fa-copy" aria-hidden="true"></i></button>
+                    <button class="lock-btn" type="button" title="Lock color" aria-label="Lock color" aria-pressed="false"><i class="fas fa-lock-open" aria-hidden="true"></i></button>
                 </div>
             </div>
         </div>
+        <p id="palette-status" class="palette-status" role="status" aria-live="polite"></p>
     </div>
     <script src="script.js"></script>
 </body>

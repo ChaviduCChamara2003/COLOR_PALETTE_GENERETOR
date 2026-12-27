@@ -60,8 +60,21 @@ h1::after {
   box-shadow: 0 6px 10px rgba(102, 126, 234, 0.3);
 }
 
+#generate-btn:focus-visible,
+.copy-btn:focus-visible,
+.lock-btn:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 3px;
+}
+
 #generate-btn:active {
   transform: translateY(0);
+}
+.interaction-hint {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: -1rem 0 1.5rem;
+  text-align: center;
 }
 .palette-container {
   display: grid;
@@ -81,28 +94,63 @@ h1::after {
 .color {
   height: 120px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 .color-info {
   background-color: #fff;
   padding: 0.7rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.5rem;
   font-size: 0.9rem;
 }
 .hex-value {
   font-weight: 500;
   letter-spacing: 0.5px;
+  margin-right: auto;
 }
 
-.copy-btn {
+.copy-btn,
+.lock-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
   cursor: pointer;
+  display: inline-flex;
+  font-size: 0.95rem;
+  justify-content: center;
+  min-height: 32px;
+  min-width: 32px;
   color: #64748b;
-  transition: color 0.2s;
+  transition: color 0.2s, background-color 0.2s;
+  border-radius: 6px;
 }
 
-.copy-btn:hover {
+.copy-btn:hover,
+.lock-btn:hover {
   color: #667eea;
+  background-color: #eef2ff;
+}
+
+.color-box.is-locked .lock-btn {
+  color: #667eea;
+  background-color: #eef2ff;
+}
+
+.palette-status {
+  color: #475569;
+  font-size: 0.85rem;
+  min-height: 1.25rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 768px) {

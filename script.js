@@ -1,65 +1,91 @@
 const generateBtn = document.getElementById("generate-btn");
 const paletteContainer = document.querySelector(".palette-container");
+const paletteStatus = document.getElementById("palette-status");
+let statusTimer;
 
 generateBtn.addEventListener("click", generatePalette);
-paletteContainer.addEventListener("click", function (e) {
-  if (e.target.classList.contains("copy-btn")) {
-    const hexValue = e.target.previousElementSibling.textContent;
-    navigator.clipboard
-      .writeText(hexValue)
-      .then(() =>
-        showCopySuccess(e.target.nextElementSibling.querySelector(".copy-btn")),
-      )
-      .catch((err) => console.log(err));
-  } else if (e.target.classList.contains("color")) {
-    const hexValue =
-      e.target.nextElementSibling.querySelector(".hex-value").textContent;
-    navigator.clipboard
-      .writeText(hexValue)
-      .then(() =>
-        showCopySuccess(e.target.nextElementSibling.querySelector(".copy-btn")),
-      )
-      .catch((err) => console.log(err));
+
+paletteContainer.addEventListener("click", (event) => {
+  const target = event.target.closest("button, .color");
+  if (!target) return;
+
+  const colorBox = target.closest(".color-box");
+  if (!colorBox) return;
+
+  if (target.classList.contains("lock-btn")) {
+    const isLocked = colorBox.classList.toggle("is-locked");
+    target.setAttribute("aria-pressed", String(isLocked));
+    target.setAttribute("aria-label", isLocked ? "Unlock color" : "Lock color");
+    target.title = isLocked ? "Unlock color" : "Lock color";
+
+    const icon = target.querySelector("i");
+    icon.classList.toggle("fa-lock", isLocked);
+    icon.classList.toggle("fa-lock-open", !isLocked);
+    showStatus(isLocked ? "Color locked." : "Color unlocked.");
+    return;
+  }
+
+  if (target.classList.contains("copy-btn") || target.classList.contains("color")) {
+    copyColor(colorBox);
   }
 });
-function showCopySuccess(element) {
-  element.classList.remove("far", "fa-copy");
-  element.classList.add("fas", "fa-check");
-  element.style.color = "#48bb78";
-  setTimeout(() => {
-    element.classList.remove("fas", "fa-check");
-    element.classList.add("far", "fa-copy");
-    element.style.color = "";
-  }, 1500);
+
+document.addEventListener("keydown", (event) => {
+  const target = event.target;
+  const isTyping = target.isContentEditable ||
+    ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(target.tagName);
+
+  if (event.code === "Space" && !event.repeat && !isTyping &&
+      !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    generatePalette();
+  }
+});
+
+async function copyColor(colorBox) {
+  const color = colorBox.querySelector(".hex-value").textContent;
+
+  try {
+    await navigator.clipboard.writeText(color);
+    showStatus(`${color} copied to clipboard.`);
+  } catch (error) {
+    console.error("Unable to copy color to clipboard:", error);
+    showStatus("Couldn't copy the color. Check clipboard permissions.");
+  }
+}
+
+function showStatus(message) {
+  paletteStatus.textContent = message;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => {
+    paletteStatus.textContent = "";
+  }, 2000);
 }
 
 function generatePalette() {
-  const colors = [];
-  for (let i = 0; i < 5; i++) {
-    colors.push(generateRandomColor());
-  }
-  updatePaletteDisplay(colors);
+  let updatedCount = 0;
+
+  document.querySelectorAll(".color-box").forEach((box) => {
+    if (box.classList.contains("is-locked")) return;
+
+    const color = generateRandomColor();
+    box.querySelector(".color").style.backgroundColor = color;
+    box.querySelector(".hex-value").textContent = color;
+    updatedCount += 1;
+  });
+
+  showStatus(updatedCount ? "Palette generated." : "All colors are locked.");
 }
 
 function generateRandomColor() {
-  const letters = "0123456789ABCDEF";
+  const digits = "0123456789ABCDEF";
   let color = "#";
+
   for (let i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
+    color += digits[Math.floor(Math.random() * digits.length)];
   }
+
   return color;
 }
 
-function updatePaletteDisplay(colors) {
-  const colorBoxes = document.querySelectorAll(".color-box");
-
-  colorBoxes.forEach((box, index) => {
-    const color = colors[index];
-    const colorDiv = box.querySelector(".color");
-    const hexvalue = box.querySelector(".hex-value");
-
-    colorDiv.style.backgroundColor = color;
-    hexvalue.textContent = color;
-  });
-}
 generatePalette();
