@@ -38,6 +38,7 @@ function generatePalette() {
   for (let i = 0; i < 5; i++) {
     colors.push(generateRandomColor());
   }
+  updatePaletteDisplay(colors);
 }
 
 function generateRandomColor() {
@@ -45,8 +46,8 @@ function generateRandomColor() {
   let color = "#";
   for (let i = 0; i < 6; i++) {
     color += letters[Math.floor(Math.random() * 16)];
-    return color;
   }
+  return color;
 }
 
 function updatePaletteDisplay(colors) {
@@ -61,4 +62,4 @@ function updatePaletteDisplay(colors) {
     hexvalue.textContent = color;
   });
 }
-generatePallet();
+generatePalette();
